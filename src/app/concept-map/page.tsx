@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import React from 'react';
 
 import PageHeader from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -73,14 +74,14 @@ export default function ConceptMapPage() {
       
       <div className="flex w-full items-start justify-between gap-4 md:gap-8">
         {systemNames.map((name, index) => (
-          <>
+          <React.Fragment key={name}>
             {renderColumn(name as keyof typeof systems)}
             {index < systemNames.length - 1 && (
               <div className="hidden pt-20 md:block">
                 <ArrowRight className="size-8 text-muted-foreground" />
               </div>
             )}
-          </>
+          </React.Fragment>
         ))}
       </div>
       
